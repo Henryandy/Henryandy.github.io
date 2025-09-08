@@ -1,32 +1,38 @@
-Miniport by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+Henry Anda Portfolio Website!
 
+Welcome to my personal portfolio website! 🎉
+This site showcases my professional experience, projects, and services. It is designed to provide a simple, elegant, and responsive way to highlight my work and make it easy for potential collaborators, clients, and employers to connect with me.
 
-A super simple responsive portfolio template. It's only a single page because hey, sometimes
-you don't need a half dozen pages to make your point.
+=> About the Website
 
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
-you can use for pretty much whatever.
+	Built with the Miniport template by HTML5 UP
 
-(* = Not included)
+	Customized to reflect my professional identity and portfolio
 
-Feedback, bug reports, and comments are not only welcome, but strongly encouraged :)
+	Fully responsive and mobile-friendly
 
-AJ
-aj@lkn.io | @ajlkn
+	Includes sections for:
+		About Me
+		Projects & Case Studies
+		Services
+		Contact
 
-PS: Not sure how to get that contact form working? Give formspree.io a try (it's awesome).
+=> Features
+	Clean, single-page design for quick navigation
+	Easy-to-update structure for adding new projects
+	Integrated contact form (powered by Formspree or custom backend)
+	Lightweight and fast-loading
 
+=> Credits
+	This portfolio website is based on the Miniport template by HTML5 UP which is free under the CCA 3.0 license
+	Additional attributions:
+		Icons: Font Awesome
+		Responsive Tools: AJ
+		Images: Demo images from Unsplash (not included)
 
-Credits:
+=> Feedback
+I’m always open to feedback and suggestions. If you notice any issues or have ideas for improvement, feel free to open an issue or reach out to me directly.
 
-	Demo Images:
-		Unsplash (unsplash.com)
-
-	Icons:
-		Font Awesome (fontawesome.io)
-
-	Other:
-		jQuery (jquery.com)
-		Responsive Tools (github.com/ajlkn/responsive-tools)
+📧 Contact: henryandy345@gmail.com
+🌐 Website: https://t.co/aJsCRyrgJA  
+💼 LinkedIn: www.linkedin.com/in/henry-anda-a80761172
