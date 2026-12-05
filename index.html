@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-content-origin="https://henry-anda.netlify.app">
 <head>
   <meta charset="utf-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Henry Anda portfolio - Project Management, IT Service Delivery, Cybersecurity, GRC and Digital Transformation." />
-  <title>Henry Anda | Project Manager & IT Professional</title>
+  <title>Henry Anda | Project Management & IT Delivery</title>
   <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
   <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+  <link rel="stylesheet" href="assets/css/document-library.css" />
 </head>
 <body>
   <div class="page-progress" id="pageProgress"></div>
@@ -16,44 +19,147 @@
       <span class="brand-mark">HA</span>
       <span>Henry Anda</span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <nav class="site-nav" id="siteNav">
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#expertise">Expertise</a>
       <a href="#portfolio">Portfolio</a>
+      <a href="#expertise">Expertise</a>
       <a href="#process">Approach</a>
-      <a href="#documents">Documents</a>
+      <a href="#documents">Credentials</a>
                     <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
     <section class="hero section" id="home">
-      <div class="orb orb-one"></div>
-      <div class="orb orb-two"></div>
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow">Project Management • IT Service Delivery • Cyber Resilience</span>
-          <h1>Turning complex technology projects into measurable business outcomes.</h1>
-          <p><strong>I’m Henry Anda, a Project Manager and IT Professional</strong> helping organisations align strategy, technology, people and execution across digital transformation, security, surveillance and operational improvement projects.</p>
+        <div class="hero-copy">
+          <span class="eyebrow">Project Management · IT Delivery</span>
+          <h1>Henry Anda</h1>
+          <p class="hero-role">Project Manager &amp; IT Specialist</p>
+          <p class="hero-intro">I bridge the gap between business objectives and technology, delivering strategic projects and innovative IT solutions that drive operational efficiency, digital transformation and cyber resilience.</p>
           <div class="hero-actions">
-            <a href="#portfolio" class="btn primary">View Projects</a>
-            <a href="#contact" class="btn ghost">Start a Conversation</a>
-          </div>
-          <div class="metrics" aria-label="Portfolio highlights">
-            <div><strong data-count="6">0</strong><span>Core Expertise Areas</span></div>
-            <div><strong data-count="8">0</strong><span>Major Project Streams</span></div>
-            <div><strong data-count="5">0</strong><span>Operational Cities</span></div>
+            <a href="#portfolio" class="btn primary">View Selected Projects</a>
+            <a href="/cv/" class="btn ghost">View My CV</a>
           </div>
         </div>
-        <div class="hero-card reveal delay-1">
-          <div class="profile-frame">
-            <img src="images/pic00.jpg" alt="Portrait of Henry Anda" />
+        <figure class="hero-card">
+          <div class="profile-frame"><img src="images/pic00.jpg" alt="Portrait of Henry Anda" width="1040" height="1300" fetchpriority="high" /></div>
+        </figure>
+        <nav class="expertise-shortcuts" aria-labelledby="expertise-shortcut-label">
+          <div class="expertise-shortcuts__header">
+            <span id="expertise-shortcut-label">Explore Expertise</span>
+            <div class="expertise-shortcuts__controls" hidden>
+              <button type="button" data-expertise-step="-1" aria-label="Previous expertise areas" aria-controls="expertise-shortcut-list" disabled></button>
+              <button type="button" data-expertise-step="1" aria-label="Next expertise areas" aria-controls="expertise-shortcut-list"></button>
+            </div>
           </div>
-          <div class="floating-card card-a"><i class="fas fa-shield-alt"></i><span>Cybersecurity & Data Protection</span></div>
-          <div class="floating-card card-b"><i class="fas fa-project-diagram"></i><span>Project Delivery</span></div>
+          <ul class="expertise-shortcuts__rail" id="expertise-shortcut-list">
+            <li><a href="#expertise-project-management">Project Management</a></li>
+            <li><a href="#expertise-it-service-delivery">IT Service Delivery</a></li>
+            <li><a href="#expertise-technology-integration">Technology Integration</a></li>
+            <li><a href="#expertise-process-optimisation">Process Optimisation</a></li>
+            <li><a href="#expertise-cybersecurity-awareness">Cybersecurity Awareness</a></li>
+            <li><a href="#expertise-grc-data-protection">GRC &amp; Data Protection</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Portfolio</span>
+          <h2>Selected Projects</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter" data-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="filter" data-filter="infrastructure" aria-pressed="false">Infrastructure</button>
+          <button type="button" class="filter" data-filter="operations" aria-pressed="false">Operations</button>
+        </div>
+        <p class="sr-only" id="projectCount" role="status"></p>
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card" id="project-ncc-csirt" tabindex="-1" data-project="ncc-csirt" data-category="cybersecurity">
+            <figure class="project-image"><img src="images/pic01.png" alt="" loading="lazy" /></figure>
+            <div class="project-copy">
+              <span class="tag">Cybersecurity</span>
+              <h3 data-field="title">NCC Incident Response Team</h3>
+              <p data-field="summary">Contributed to establishing the Nigerian Communications Commission’s Computer Security Incident Response Team.</p>
+              <p class="project-role"><strong>My Role</strong><span data-field="role">Contributed to team setup</span></p>
+              <details class="case-study" hidden>
+                <summary>Read Case Study</summary>
+                <dl></dl>
+              </details>
+            </div>
+          </article>
+          <article class="project-card" id="project-fmc-yola" tabindex="-1" data-project="fmc-yola" data-category="infrastructure">
+            <figure class="project-image"><img src="images/pic02.jpg" alt="" loading="lazy" /></figure>
+            <div class="project-copy">
+              <span class="tag">Infrastructure</span>
+              <h3 data-field="title">FMC Yola Systems Deployment</h3>
+              <p data-field="summary">Managed deployment activities for CCTV, communications and fire alarm systems at Federal Medical Centre, Yola.</p>
+              <p class="project-role"><strong>My Role</strong><span data-field="role">Managed systems deployment</span></p>
+              <details class="case-study" hidden>
+                <summary>Read Case Study</summary>
+                <dl></dl>
+              </details>
+            </div>
+          </article>
+          <article class="project-card" id="project-nimet-cctv" tabindex="-1" data-project="nimet-cctv" data-category="infrastructure">
+            <figure class="project-image"><img src="images/pic03.jpg" alt="" loading="lazy" /></figure>
+            <div class="project-copy">
+              <span class="tag">Surveillance</span>
+              <h3 data-field="title">NiMet CCTV Deployment</h3>
+              <p data-field="summary">Coordinated installation and configuration of CCTV systems for the Nigerian Meteorological Agency.</p>
+              <p class="project-role"><strong>My Role</strong><span data-field="role">Project lead</span></p>
+              <details class="case-study" hidden>
+                <summary>Read Case Study</summary>
+                <dl></dl>
+              </details>
+            </div>
+          </article>
+          <article class="project-card" data-project="smart-surveillance" data-category="infrastructure">
+            <figure class="project-image"><img src="images/pic04.jpg" alt="" loading="lazy" /></figure>
+            <div class="project-copy">
+              <span class="tag">Surveillance</span>
+              <h3 data-field="title">Smart Surveillance in Port Harcourt and Uyo</h3>
+              <p data-field="summary">Led surveillance deployments to support monitoring and incident response across both locations.</p>
+              <p class="project-role"><strong>My Role</strong><span data-field="role">Deployment lead</span></p>
+              <details class="case-study" hidden>
+                <summary>Read Case Study</summary>
+                <dl></dl>
+              </details>
+            </div>
+          </article>
+          <article class="project-card" data-project="cyber-resilience" data-category="cybersecurity">
+            <figure class="project-image"><img src="images/pic05.jpg" alt="" loading="lazy" /></figure>
+            <div class="project-copy">
+              <span class="tag">Governance and Risk</span>
+              <h3 data-field="title">Cyber Resilience Framework</h3>
+              <p data-field="summary">Contributed to a cybersecurity and risk management framework for the Nigerian communications sector.</p>
+              <p class="project-role"><strong>My Role</strong><span data-field="role">Framework contributor</span></p>
+              <details class="case-study" hidden>
+                <summary>Read Case Study</summary>
+                <dl></dl>
+              </details>
+            </div>
+          </article>
+          <article class="project-card" data-project="detopsy" data-category="operations">
+            <figure class="project-image"><img src="images/pic06.jpg" alt="" loading="lazy" /></figure>
+            <div class="project-copy">
+              <span class="tag">Operations</span>
+              <h3 data-field="title">Operations at Detopsy Engineering</h3>
+              <p data-field="summary">Coordinated team operations, project delivery and process improvement across business functions.</p>
+              <p class="project-role"><strong>My Role</strong><span data-field="role">Operations management</span></p>
+              <details class="case-study" hidden>
+                <summary>Read Case Study</summary>
+                <dl></dl>
+              </details>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -62,58 +168,16 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow">What I Bring</span>
-          <h2>Expertise built around execution, governance and innovation.</h2>
-          <p>I bridge business needs with technical delivery, ensuring projects are structured, controlled, implemented and sustained.</p>
+          <h2 id="expertise-heading">Expertise built around execution, governance and innovation.</h2>
+          <p id="expertise-intro">I bridge business needs with technical delivery, ensuring projects are structured, controlled, implemented and sustained.</p>
         </div>
         <div class="expertise-grid">
-          <article class="service-card reveal"><i class="fas fa-tasks"></i><h3>Project Management</h3><p>End-to-end planning, coordination and delivery across scope, budget, timeline, stakeholders and quality.</p></article>
-          <article class="service-card reveal"><i class="fas fa-server"></i><h3>IT Service Delivery</h3><p>Designing and managing IT systems that support continuity, operational efficiency and business growth.</p></article>
-          <article class="service-card reveal"><i class="fas fa-network-wired"></i><h3>Technology Integration</h3><p>Implementation of digital platforms, infrastructure, surveillance systems, automation tools, SOC/NOC Console design & Deployment.</p></article>
-          <article class="service-card reveal"><i class="fas fa-sync-alt"></i><h3>Process Optimisation</h3><p>Improving workflows, reporting lines and team collaboration to reduce operational bottlenecks.</p></article>
-          <article class="service-card reveal"><i class="fas fa-lock"></i><h3>Cybersecurity Awareness</h3><p>Driving safer user behaviour, structured controls and stronger security hygiene across teams.</p></article>
-          <article class="service-card reveal"><i class="fas fa-balance-scale"></i><h3>GRC & Data Protection</h3><p>Supporting governance, resilience, risk assessment, compliance alignment for regulated environments, & Data Protection.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section portfolio" id="portfolio">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow">Selected Engagements</span>
-          <h2>Project highlights.</h2>
-          <p>These engagements show how I combine planning, stakeholder coordination and technical delivery to achieve practical outcomes.</p>
-        </div>
-        <div class="filter-bar reveal" role="tablist" aria-label="Project filters">
-          <button class="filter active" data-filter="all">All</button>
-          <button class="filter" data-filter="cybersecurity">Cybersecurity</button>
-          <button class="filter" data-filter="infrastructure">Infrastructure</button>
-          <button class="filter" data-filter="operations">Operations</button>
-        </div>
-        <div class="project-grid" id="projectGrid">
-          <article class="project-card reveal" data-category="cybersecurity">
-            <img src="images/pic01.png" alt="Cybersecurity incident response project" />
-            <div><span class="tag">Cybersecurity</span><h3>NCC Computer Security Incident Response Team</h3><p>Collaborated in establishing the Nigerian Communications Commission CSIRT, strengthening coordinated incident response and national cyber capability.</p></div>
-          </article>
-          <article class="project-card reveal" data-category="infrastructure">
-            <img src="images/pic02.jpg" alt="CCTV and communication deployment" />
-            <div><span class="tag">Infrastructure</span><h3>CCTV, Communications & Fire Alarm - FMC Yola</h3><p>Managed deployment activities for CCTV, communication and fire alarm systems under a critical public infrastructure programme.</p></div>
-          </article>
-          <article class="project-card reveal" data-category="infrastructure">
-            <img src="images/pic03.jpg" alt="Surveillance system deployment" />
-            <div><span class="tag">Surveillance</span><h3>CCTV System Deployment - NIMET</h3><p>Served as project lead, coordinating installation and configuration of advanced surveillance systems.</p></div>
-          </article>
-          <article class="project-card reveal" data-category="infrastructure">
-            <img src="images/pic04.jpg" alt="Smart surveillance project" />
-            <div><span class="tag">Smart Security</span><h3>Smart Surveillance - Port Harcourt & Uyo</h3><p>Led intelligent surveillance deployments to improve monitoring, visibility and incident response across key locations.</p></div>
-          </article>
-          <article class="project-card reveal" data-category="cybersecurity">
-            <img src="images/pic05.jpg" alt="Cyber resilience framework" />
-            <div><span class="tag">GRC</span><h3>Cyber Resilience Framework</h3><p>Contributed to development of a cybersecurity and risk management framework for the Nigerian communications sector.</p></div>
-          </article>
-          <article class="project-card reveal" data-category="operations">
-            <img src="images/pic06.jpg" alt="Operations management" />
-            <div><span class="tag">Operations</span><h3>Operations Management - Detopsy Engineering</h3><p>Managing team operations, project delivery, coordination and continuous improvement across business functions.</p></div>
-          </article>
+          <article class="service-card reveal" id="expertise-project-management" tabindex="-1"><i class="fas fa-tasks"></i><h3>Project Management</h3><p>End-to-end planning, coordination and delivery across scope, budget, timeline, stakeholders and quality.</p></article>
+          <article class="service-card reveal" id="expertise-it-service-delivery" tabindex="-1"><i class="fas fa-server"></i><h3>IT Service Delivery</h3><p>Designing and managing IT systems that support continuity, operational efficiency and business growth.</p></article>
+          <article class="service-card reveal" id="expertise-technology-integration" tabindex="-1"><i class="fas fa-network-wired"></i><h3>Technology Integration</h3><p>Implementation of digital platforms, infrastructure, surveillance systems, automation tools, SOC/NOC Console design & Deployment.</p></article>
+          <article class="service-card reveal" id="expertise-process-optimisation" tabindex="-1"><i class="fas fa-sync-alt"></i><h3>Process Optimisation</h3><p>Improving workflows, reporting lines and team collaboration to reduce operational bottlenecks.</p></article>
+          <article class="service-card reveal" id="expertise-cybersecurity-awareness" tabindex="-1"><i class="fas fa-lock"></i><h3>Cybersecurity Awareness</h3><p>Driving safer user behaviour, structured controls and stronger security hygiene across teams.</p></article>
+          <article class="service-card reveal" id="expertise-grc-data-protection" tabindex="-1"><i class="fas fa-balance-scale"></i><h3>GRC & Data Protection</h3><p>Supporting governance, resilience, risk assessment, compliance alignment for regulated environments, & Data Protection.</p></article>
         </div>
       </div>
     </section>
@@ -133,59 +197,38 @@
       </div>
     </section>
 
-    
+
     <!-- Documents & Certifications Section -->
     <section id="documents" class="documents-section">
         <div class="section-container">
             <div class="section-heading">
                 <span class="eyebrow">DOCUMENTS</span>
-                <h2>CV & Professional Certifications</h2>
+                <h2>CV &amp; Professional Certifications</h2>
                 <p>
-                    Download my <strong>CV</strong> or view selected <strong>Professional Certifications</strong> and focus-area credentials.
+                    Read my CV and view redacted previews of selected credentials.
                 </p>
             </div>
 
             <div class="documents-grid">
-                <div class="cv-download-card reveal">
-                    <div class="doc-icon">📄</div>
+                <div class="cv-download-card">
+                    <div class="doc-icon" aria-hidden="true"><i class="fas fa-file-alt"></i></div>
                     <h3>Professional CV</h3>
-                    <p>
-                        Download a copy of my professional CV covering project management, cybersecurity,
-                        surveillance systems, AI deployment and technology consulting experience.
-                    </p>
-                    <a href="assets/documents/Henry_Anda_CV.pdf" class="btn primary" download>
-                        Download CV
-                    </a>
-                    <!-- <small>Upload your CV as <strong>assets/documents/Henry_Anda_CV.pdf</strong></small> -->
+                    <p>Read about my experience in project management, technology delivery and cyber resilience.</p>
+                    <a href="/cv/" class="btn primary">Read the Web CV</a>
                 </div>
 
                 <div class="certifications-card reveal">
-                    <div class="doc-icon">🏅</div>
+                    <div class="doc-icon" aria-hidden="true">🏅</div>
                     <h3>Certifications</h3>
-                    <p>
-                        View selected certifications and credentials. These are provided for viewing only.
-                    </p>
-
-                    <div class="cert-list">
-                        <a href="assets/documents/certifications/project-management-certificate.pdf" target="_blank" rel="noopener" class="cert-item">
-                            <span>Project Management Credential</span>
-                            <strong>View</strong>
-                        </a>
-                        <a href="assets/documents/certifications/cybersecurity-certificate.pdf" target="_blank" rel="noopener" class="cert-item">
-                            <span>Cybersecurity Governance Certificate</span>
-                            <strong>View</strong>
-                        </a>
-                        <a href="assets/documents/certifications/soc-cloud-security-certificate.pdf" target="_blank" rel="noopener" class="cert-item">
-                            <span>SOC & Cloud Security Certificate</span>
-                            <strong>View</strong>
-                        </a>
-                        <a href="assets/documents/certifications/ai-deployment-certificate.pdf" target="_blank" rel="noopener" class="cert-item">
-                            <span>AI Deployment Strategy Certificate</span>
-                            <strong>View</strong>
-                        </a>
-                    </div>
-
-                    <!-- <small>Place certification files inside <strong>assets/documents/certifications/</strong></small> -->
+                    <details class="certificate-disclosure" id="certificate-disclosure">
+                        <summary>
+                            <span>Browse Certificates</span>
+                            <span class="certificate-count" id="certificate-count" hidden></span>
+                        </summary>
+                        <ul id="certificate-list" aria-label="Selected credentials">
+                            <li class="certificate-message">Loading certificate previews…</li>
+                        </ul>
+                    </details>
                 </div>
             </div>
         </div>
@@ -234,6 +277,24 @@
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <dialog id="certificate-dialog" aria-labelledby="certificate-preview-title">
+    <header>
+      <div>
+        <h2 id="certificate-preview-title">Certificate Preview</h2>
+        <p class="certificate-preview-meta"></p>
+      </div>
+      <div class="certificate-viewer-actions">
+        <button id="certificate-zoom" type="button" aria-controls="certificate-image-stage">Zoom In</button>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
+    </header>
+    <div class="certificate-image-stage" id="certificate-image-stage" tabindex="0" aria-label="Certificate image">
+      <img alt="">
+    </div>
+  </dialog>
+  <script type="module" src="assets/js/profile.js"></script>
+  <script type="module" src="assets/js/projects.js"></script>
+  <script type="module" src="assets/js/documents.js"></script>
 </body>
 </html>
