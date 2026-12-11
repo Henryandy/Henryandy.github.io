@@ -4,7 +4,8 @@ const navToggle = document.getElementById('navToggle');
 const siteNav = document.getElementById('siteNav');
 const backToTop = document.getElementById('backToTop');
 const year = document.getElementById('year');
-const navLinks = [...siteNav.querySelectorAll('a')];
+const menuLinks = [...siteNav.querySelectorAll('a')];
+const navLinks = menuLinks.filter(link => link.hash);
 if (year) year.textContent = new Date().getFullYear();
 
 function onScroll() {
@@ -34,7 +35,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 onScroll();
 navToggle.addEventListener('click', () => navToggle.setAttribute('aria-expanded', String(siteNav.classList.toggle('open'))));
-navLinks.forEach(link => link.addEventListener('click', closeMenu));
+menuLinks.forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && siteNav.classList.contains('open')) {
     closeMenu();

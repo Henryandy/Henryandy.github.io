@@ -1,16 +1,47 @@
 .site-header, .site-header.scrolled { display: block; padding: 0; }
 .header-contact { background: var(--navy); color: #fff; }
-.header-contact__links, .header-main {
+.header-contact__inner, .header-main {
   width: min(var(--max), calc(100% - 32px));
   margin-inline: auto;
   display: flex;
   align-items: center;
 }
-.header-contact__links { justify-content: flex-end; flex-wrap: wrap; gap: 2px 20px; padding-block: 4px; font-style: normal; }
+.header-contact__inner { justify-content: space-between; gap: 16px; padding-block: 4px; }
+.header-contact__descriptor {
+  margin: 0;
+  color: #f1e7da;
+  font-size: .8rem;
+  font-weight: 650;
+  animation: descriptor-in .5s ease-out both;
+}
+@keyframes descriptor-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.header-contact__links { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 2px 20px; font-style: normal; }
 .header-contact__links a { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; font-size: .8rem; font-weight: 650; }
 .header-contact__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .header-contact__links i { font-size: .75rem; color: #e8bb6f; }
 .header-main { justify-content: space-between; padding-block: 12px; }
+.header-main .brand { flex: none; white-space: nowrap; }
+.header-main .site-nav { flex: 1; margin-inline-start: clamp(18px, 3.2vw, 52px); }
+.header-main .site-nav a { padding-inline: clamp(8px, 1.05vw, 14px); white-space: nowrap; }
+.site-nav a.header-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-inline-start: auto;
+  border: 1px solid #cad1db;
+  border-radius: 9px;
+  background: #fffdfa;
+  color: var(--navy);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.site-nav a.header-cv::after { content: none; }
+.site-nav a.header-cv:is(:hover, :focus-visible) { background: #f6e9e8; border-color: #b78b92; color: var(--red); }
+.header-cv span { transition: transform .2s ease; }
+.header-cv:is(:hover, :focus-visible) span { transform: translateX(3px); }
 main > .section, body #expertise .service-card[id], body #portfolio .project-card[id], body .certificate-disclosure { scroll-margin-top: 114px; }
 .contact-form button:disabled { opacity: .7; cursor: wait; }
 .contact-form .form-note:empty { margin: 0; }
@@ -216,11 +247,32 @@ body #home h1 {
   }
   #home .expertise-shortcuts__rail a { min-height: 54px; }
 }
+@media (max-width: 980px) {
+  .site-header .nav-toggle { display: block; }
+  .site-header .site-nav {
+    position: absolute;
+    inset: calc(100% + 6px) 16px auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: 12px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    background: #fffdfa;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .site-header .site-nav.open { display: flex; }
+  .site-nav a.header-cv { margin: 6px 0 0; }
+}
 @media (max-width: 740px) {
-  .header-contact__links { justify-content: center; column-gap: 12px; width: calc(100% - 20px); }
+  .header-contact__inner { justify-content: center; width: calc(100% - 20px); }
+  .header-contact__descriptor { display: none; }
+  .header-contact__links { justify-content: center; column-gap: 12px; }
   .header-contact__links a { gap: 5px; font-size: .75rem; }
   .header-main { padding-block: 9px; }
-  .site-header .site-nav { position: absolute; top: calc(100% + 6px); }
   body #home.hero { padding: 106px 0 25px !important; }
   #home .hero-grid {
     width: calc(100% - 24px);
@@ -237,6 +289,8 @@ body #home h1 {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .header-contact__descriptor { animation: none; }
+  .header-cv:is(:hover, :focus-visible) span { transform: none; }
   #home .expertise-shortcuts__rail a:is(:hover, :focus-visible) { transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
