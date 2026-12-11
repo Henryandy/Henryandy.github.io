@@ -15,21 +15,29 @@
   <div class="page-progress" id="pageProgress"></div>
 
   <header class="site-header" id="siteHeader">
-    <a href="#home" class="brand" aria-label="Henry Anda Portfolio">
-      <span class="brand-mark">HA</span>
-      <span>Henry Anda</span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#process">Approach</a>
-      <a href="#documents">Credentials</a>
-                    <a href="#contact">Contact</a>
-    </nav>
+    <div class="header-contact">
+      <address class="header-contact__links" aria-label="Contact Henry Anda">
+        <a href="mailto:contact@henryanda.com"><i class="fas fa-envelope" aria-hidden="true"></i>contact@henryanda.com</a>
+        <a href="tel:+2347068251040"><i class="fas fa-phone" aria-hidden="true"></i>+234 706 825 1040</a>
+      </address>
+    </div>
+    <div class="header-main">
+      <a href="#home" class="brand" aria-label="Henry Anda Portfolio">
+        <span class="brand-mark">HA</span>
+        <span>Henry Anda</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#process">Approach</a>
+        <a href="#documents">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -265,7 +273,7 @@
             <textarea name="message" id="message" placeholder="Tell me what you would like to discuss" required></textarea>
           </div>
           <button type="submit" class="btn primary">Send Message</button>
-          <p class="form-note" id="formNote">Your message will be submitted securely through Formspree.</p>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>

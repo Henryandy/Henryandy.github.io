@@ -77,14 +77,27 @@ document.querySelectorAll('[data-request-cv]').forEach(link => link.addEventList
   const subject = form.elements.namedItem('subject');
   if (!subject.value.trim()) subject.value = 'CV request';
 }));
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
+  event.preventDefault();
   const note = document.getElementById('formNote');
-  const email = form.elements.namedItem('email').value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    event.preventDefault();
-    note.textContent = 'Please enter a valid email address before submitting.';
-    note.style.color = '#f8b400';
-    return;
+  const button = form.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+
+  button.disabled = true;
+  note.textContent = 'Sending your message…';
+  try {
+    const result = await fetch(form.action, {
+      method: form.method,
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!result.ok) throw new Error('Contact form submission failed.');
+    form.reset();
+    note.textContent = 'Thanks for reaching out. I received your message and will follow up by email. — Henry Anda';
+  } catch {
+    note.textContent = 'I couldn’t confirm that your message was sent. Please try again or email contact@henryanda.com.';
+  } finally {
+    button.disabled = false;
   }
-  note.textContent = 'Submitting your message…';
 });
