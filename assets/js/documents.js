@@ -16,22 +16,57 @@ if (disclosure) {
   window.addEventListener('hashchange', openLinkedCertificates);
 }
 
+function cvEntry(line, field) {
+  const item = document.createElement('li');
+  const parts = line.includes(' | ') ? line.split(' | ') : line.split(' · ');
+  if (field === 'expertise' || parts.length < 2) {
+    item.textContent = line;
+    return item;
+  }
+
+  const [heading, ...rest] = parts;
+  const title = document.createElement('strong');
+  title.textContent = heading;
+  item.append(title);
+  let [context, ...details] = rest;
+  if (field === 'experience' && details.length === 0) {
+    const split = context.indexOf('. ');
+    if (split !== -1) {
+      details = [context.slice(split + 2)];
+      context = context.slice(0, split);
+    }
+  }
+  const secondary = document.createElement('span');
+  if (field === 'projects' && details.length === 0) secondary.className = 'cv-entry-detail';
+  secondary.textContent = context;
+  item.append(secondary);
+  if (details.length) {
+    const detail = document.createElement('span');
+    detail.className = 'cv-entry-detail';
+    detail.textContent = details.join(' · ');
+    item.append(detail);
+  }
+  return item;
+}
+
 function fillCV(cv) {
   for (const field of webCV.querySelectorAll('[data-cv-field]')) {
     const text = cv[field.dataset.cvField] || '';
     if (field.tagName === 'UL') {
-      field.replaceChildren(...text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
-        const item = document.createElement('li');
-        item.textContent = line;
-        return item;
-      }));
-      field.closest('section').hidden = !text;
+      const entries = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      field.replaceChildren(...entries.map(line => cvEntry(line, field.dataset.cvField)));
+      const section = field.closest('section');
+      section.hidden = entries.length === 0;
+      webCV.querySelector(`.cv-jump a[href="#${section.id}"]`).hidden = section.hidden;
     } else {
       field.textContent = text;
     }
   }
-  webCV.querySelector('.cv-sections').hidden = false;
+  webCV.querySelector('.cv-body').hidden = false;
+  const jump = webCV.querySelector('.cv-jump');
+  jump.hidden = !jump.querySelector('a:not([hidden])');
   document.getElementById('cv-message').hidden = true;
+  if (location.hash.startsWith('#cv-')) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }
 
 if (dialog) {

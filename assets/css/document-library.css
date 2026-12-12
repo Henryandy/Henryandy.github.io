@@ -1,19 +1,31 @@
 .web-cv { background: #f8f5ef; }
 .cv-topline { background: #0b1f3a; color: #fff; }
-.cv-topline .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 22px; padding-block: 15px; }
-.cv-topline a { color: #fff; font-weight: 760; }
-#web-cv { max-width: 1000px; margin-block: clamp(26px, 5vw, 60px); }
-.cv-head { background: #fffdfa; padding: clamp(22px, 5vw, 56px); border: 1px solid #e2d5cb; border-radius: 20px; }
-.cv-head h1 { color: #0b1f3a; margin: 4px 0 0; font-size: clamp(2.55rem, 7vw, 5rem); letter-spacing: -.065em; line-height: 1.1; }
-.cv-role { color: #8b1e2d; font-size: clamp(1.15rem, 3vw, 1.55rem); font-weight: 780; margin-block: 8px; }
-.cv-profile { max-width: 63ch; margin-bottom: 20px; }
-.cv-sections { display: grid; gap: 12px; margin-top: 18px; }
-.cv-sections[hidden], .cv-sections [hidden], #cv-message[hidden] { display: none; }
-.cv-sections section { border: 1px solid #e2d5cb; border-radius: 14px; background: white; padding: clamp(18px, 4vw, 30px); }
-.cv-sections h2 { margin: 0; color: #0b1f3a; line-height: 1.18; }
-.cv-sections ul { margin: 9px 0; padding-left: 22px; }
-.cv-sections li + li { margin-top: 8px; }
-.cv-sections a { color: #8b1e2d; font-weight: 760; text-decoration: underline; }
+.cv-topline .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 18px; max-width: 1040px; padding-block: 6px; }
+.cv-topline a { display: inline-flex; align-items: center; gap: 7px; color: #fff; font-size: .9rem; font-weight: 710; min-height: 42px; }
+#web-cv { width: min(1040px, calc(100% - clamp(24px, 6vw, 64px))); margin-block: clamp(16px, 4vw, 52px); overflow-wrap: anywhere; }
+.cv-head { background: linear-gradient(130deg, #fffdfa 48%, #f1e6df); padding: clamp(19px, 5vw, 52px); border: 1px solid #e2d5cb; border-radius: 19px; }
+.cv-head h1 { color: #0b1f3a; margin: 5px 0 0; font-size: clamp(2.5rem, 7vw, 4.7rem); letter-spacing: -.05em; line-height: 1.03; }
+.cv-role { color: #8b1e2d; font-size: clamp(1.13rem, 3vw, 1.52rem); font-weight: 760; line-height: 1.25; margin: 10px 0 12px; }
+.cv-profile { max-width: 62ch; margin: 0 0 16px; font-size: 1rem; line-height: 1.58; white-space: pre-line; }
+.cv-head .btn { width: auto; padding: 9px 16px; min-height: 44px; font-size: .9rem; }
+.cv-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 12px 15px; }
+.cv-jump a { display: inline-flex; align-items: center; min-height: 42px; max-width: 100%; padding: 6px 12px; border: 1px solid #ded1c7; border-radius: 8px; background: #fffdfa; color: #123051; font-size: .87rem; font-weight: 720; line-height: 1.25; }
+.cv-jump a:hover { color: #8b1e2d; border-color: #b99ca0; }
+.cv-sections { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 14px; }
+.cv-body[hidden], .cv-body [hidden], #cv-message[hidden] { display: none; }
+.cv-sections section { min-width: 0; scroll-margin-top: 14px; border: 1px solid #e2d5cb; border-radius: 14px; background: #fffdfa; padding: clamp(16px, 3vw, 26px); }
+.cv-sections h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #eee3db; color: #0b1f3a; font-size: clamp(1.23rem, 2.6vw, 1.55rem); line-height: 1.2; }
+.cv-sections ul { margin: 0; padding: 0; list-style: none; }
+.cv-sections li { color: #425369; font-size: .96rem; line-height: 1.5; }
+.cv-sections li + li { margin: 9px 0 0; padding-top: 9px; border-top: 1px solid #eee3db; }
+.cv-sections li strong, .cv-sections li span { display: block; }
+.cv-sections li strong { margin-bottom: 2px; color: #152b46; font-size: 1rem; line-height: 1.28; }
+.cv-entry-detail { margin-top: 3px; }
+.cv-sections a { display: inline-block; margin-top: 12px; color: #8b1e2d; font-size: .91rem; font-weight: 755; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 690px) {
+  .cv-sections { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .cv-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .certificate-disclosure { margin-top: 12px; border: 1px solid #ded5cc; border-radius: 12px; background: #fffdfa; scroll-margin-top: 104px; }
 .certificate-disclosure summary {
   list-style: none;

@@ -97,7 +97,11 @@ form.addEventListener('submit', async event => {
     form.reset();
     note.textContent = 'Thanks for reaching out. I received your message and will follow up by email. — Henry Anda';
   } catch {
-    note.textContent = 'I couldn’t confirm that your message was sent. Please try again or email contact@henryanda.com.';
+    const email = document.querySelector('[data-contact-link="email"]');
+    const direct = document.createElement('a');
+    direct.href = email?.href || 'mailto:contact@henryanda.com';
+    direct.textContent = email?.textContent.trim() || 'contact@henryanda.com';
+    note.replaceChildren('I couldn’t confirm that your message was sent. Please try again or email ', direct, '.');
   } finally {
     button.disabled = false;
   }

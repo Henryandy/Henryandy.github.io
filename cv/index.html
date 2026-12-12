@@ -10,7 +10,7 @@
   <script type="module" src="/assets/js/documents.js"></script>
 </head>
 <body class="web-cv">
-  <header class="cv-topline"><div class="container"><a href="/">Henry Anda Portfolio</a><a href="/#documents">Credentials</a></div></header>
+  <header class="cv-topline"><nav class="container" aria-label="Portfolio links"><a href="/"><span aria-hidden="true">←</span> Back to Portfolio</a><a href="/#documents">Credentials</a></nav></header>
   <main class="container" id="web-cv">
     <div class="cv-head">
       <span class="eyebrow">Professional CV</span>
@@ -20,11 +20,17 @@
       <a href="/#contact" class="btn primary">Contact Henry</a>
     </div>
     <p id="cv-message" role="status">Loading professional experience…</p>
-    <div class="cv-sections" hidden>
-      <section><h2>Areas of Expertise</h2><ul data-cv-field="expertise"></ul></section>
-      <section><h2>Professional Experience</h2><ul data-cv-field="experience"></ul></section>
-      <section><h2>Selected Projects</h2><ul data-cv-field="projects"></ul><a href="/#portfolio">Explore the projects</a></section>
-      <section><h2>Education &amp; Credentials</h2><ul data-cv-field="education"></ul><a href="/#certificate-disclosure">View certificate previews</a></section>
+    <div class="cv-body" hidden>
+      <nav class="cv-jump" aria-label="On this CV">
+        <a href="#cv-experience">Experience</a><a href="#cv-expertise">Expertise</a>
+        <a href="#cv-projects">Projects</a><a href="#cv-education">Education &amp; Credentials</a>
+      </nav>
+      <div class="cv-sections">
+        <section id="cv-experience"><h2>Professional Experience</h2><ul data-cv-field="experience" role="list"></ul></section>
+        <section id="cv-expertise"><h2>Areas of Expertise</h2><ul data-cv-field="expertise" role="list"></ul></section>
+        <section id="cv-projects"><h2>Selected Projects</h2><ul data-cv-field="projects" role="list"></ul><a href="/#portfolio">Explore the projects <span aria-hidden="true">→</span></a></section>
+        <section id="cv-education"><h2>Education &amp; Credentials</h2><ul data-cv-field="education" role="list"></ul><a href="/#certificate-disclosure">View certificate previews <span aria-hidden="true">→</span></a></section>
+      </div>
     </div>
   </main>
   <footer class="site-footer"><p>Henry Anda</p></footer>

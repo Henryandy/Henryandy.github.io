@@ -18,6 +18,25 @@ function selectFilter(button, announce = true) {
   if (announce) status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
 }
 
+function setProjectImage(card, url) {
+  if (!url?.startsWith('https://')) return;
+  const original = card.querySelector('.project-image');
+  const figure = document.createElement('figure');
+  figure.className = 'project-image';
+  const image = document.createElement('img');
+  image.alt = '';
+  image.loading = 'lazy';
+  image.referrerPolicy = 'no-referrer';
+  image.addEventListener('error', () => {
+    if (original) figure.replaceWith(original);
+    else figure.remove();
+  }, { once: true });
+  image.src = url;
+  figure.append(image);
+  if (original) original.replaceWith(figure);
+  else card.prepend(figure);
+}
+
 buttons.forEach(button => button.addEventListener('click', () => selectFilter(button)));
 
 try {
@@ -34,6 +53,7 @@ try {
         grid.append(card);
       }
       card.dataset.category = project.category;
+      setProjectImage(card, project.imageUrl);
       card.querySelector('.tag').textContent = project.tag;
       card.querySelectorAll('[data-field]').forEach(field => {
         field.textContent = project[field.dataset.field];

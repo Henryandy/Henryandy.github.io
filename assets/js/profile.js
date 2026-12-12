@@ -1,4 +1,5 @@
 import { contentURL } from './content-url.js';
+import { animatePortfolioCards } from './portfolio-motion.js';
 
 const grid = document.querySelector('.expertise-grid');
 const rail = document.getElementById('expertise-shortcut-list');
@@ -7,11 +8,29 @@ const links = new Map([...rail.querySelectorAll('a')].map(link => [link.hash.sli
 const cardTemplate = cards.values().next().value.cloneNode(true);
 const requestedAnchor = location.hash.slice(1);
 const initialTarget = document.getElementById(requestedAnchor);
+let motion = 'rise';
 
 try {
   const response = await fetch(contentURL('/.netlify/functions/portfolio-profile'), { credentials: 'omit' });
   if (response.ok) {
     const content = await response.json();
+    if (content.presentation) {
+      const settings = content.presentation;
+      motion = settings.motion;
+      for (const field of document.querySelectorAll('[data-presentation]')) {
+        field.textContent = settings[field.dataset.presentation];
+      }
+      document.querySelectorAll('.timeline-item').forEach((item, index) => {
+        item.querySelector('h3').textContent = settings.steps[index].title;
+        item.querySelector('p').textContent = settings.steps[index].description;
+      });
+      const email = document.querySelector('[data-contact-link="email"]');
+      email.href = 'mailto:' + settings.contactEmail;
+      email.querySelector('span').textContent = settings.contactEmail;
+      const phone = document.querySelector('[data-contact-link="phone"]');
+      phone.href = 'tel:' + settings.contactPhone.replace(/[^+\d]/g, '');
+      phone.querySelector('span').textContent = settings.contactPhone;
+    }
     document.getElementById('expertise-heading').textContent = content.heading;
     document.getElementById('expertise-intro').textContent = content.intro;
     for (const area of content.areas) {
@@ -21,6 +40,7 @@ try {
       if (!card) {
         card = cardTemplate.cloneNode(true);
         card.id = id;
+        cards.set(id, card);
         grid.append(card);
       }
       if (!link) {
@@ -50,3 +70,5 @@ try {
 } catch {
   // The original portrait and expertise remain usable if the content service is unavailable.
 }
+
+animatePortfolioCards(motion);

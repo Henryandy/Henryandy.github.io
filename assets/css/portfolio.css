@@ -224,20 +224,62 @@ body #home h1 {
 #portfolio .project-grid { gap: 18px; }
 #portfolio .project-card { display: flex; flex-direction: column; border-radius: 17px; box-shadow: 0 10px 23px #0b1f3a0d; }
 #portfolio .project-card[hidden], #portfolio .case-study[hidden] { display: none; }
-#portfolio .project-card:hover { transform: translateY(-4px); border-color: #c7a4a9; box-shadow: 0 16px 32px #0b1f3a13; }
 #portfolio .project-image { margin: 0; overflow: hidden; aspect-ratio: 2.25; background: #e9e6e3; }
 #portfolio .project-image img { display: block; width: 100%; height: 100%; }
-#portfolio .project-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 19px; }
-#portfolio .tag { background: #f6e8e7; color: #771e2c; margin: 0 0 8px; letter-spacing: .025em; }
-#portfolio h3 { margin: 0 0 7px; font-size: clamp(1.15rem, 1.55vw, 1.38rem); line-height: 1.23; letter-spacing: -.026em; }
-#portfolio [data-field="summary"] { font-size: .98rem; line-height: 1.5; margin: 0 0 13px; }
-#portfolio .project-role { display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: baseline; width: 100%; margin: auto 0 0; padding-top: 12px; border-top: 1px solid #e8e0da; font-size: .88rem; }
+#portfolio .project-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: clamp(16px, 2vw, 25px); }
+#portfolio .tag { background: #f6e8e7; color: #771e2c; margin: 0 0 12px; font-size: .73rem; letter-spacing: .03em; }
+#portfolio [data-category="infrastructure"] .tag { color: #1e455e; background: #e9f1f6; }
+#portfolio [data-category="operations"] .tag { color: #52401e; background: #f5eee1; }
+#portfolio h3 { margin: 0 0 9px; font-size: clamp(1.2rem, 1.7vw, 1.48rem); line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+#portfolio [data-field="summary"] { font-size: .99rem; line-height: 1.57; margin: 0 0 16px; }
+#portfolio .project-role { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 11px; align-items: baseline; width: 100%; margin: auto 0 0; padding-top: 14px; border-top: 1px solid #e8e0da; font-size: .9rem; }
 #portfolio .project-role strong { color: var(--navy); }
 #portfolio .case-study { width: 100%; padding-top: 11px; }
 #portfolio .case-study summary { color: var(--red); font-size: .91rem; font-weight: 800; cursor: pointer; }
 #portfolio .case-study dl { margin-bottom: 0; }
 #portfolio .case-study dt { color: var(--navy); font-weight: 800; }
 #portfolio .case-study dd { margin: 0 0 9px; color: var(--muted); white-space: pre-line; }
+
+#expertise.section, #process.section { padding-block: clamp(42px, 6vw, 83px); }
+#expertise .section-heading, #process .section-heading { margin: 0 0 clamp(20px, 4vw, 38px); max-width: 820px; text-align: left; }
+#expertise .section-heading h2, #process .section-heading h2 { margin: 8px 0 0; text-wrap: balance; }
+#expertise .section-heading p { margin: 10px 0 0; max-width: 62ch; }
+#expertise .expertise-grid, #process .timeline { gap: clamp(12px, 2vw, 23px); }
+#expertise .service-card, #process .timeline-item { border-radius: 17px; padding: clamp(17px, 2.4vw, 27px); box-shadow: 0 10px 23px #0b1f3a0d; }
+#expertise .service-card::before, #process .timeline-item::before { height: 3px; background: linear-gradient(90deg, #8b1e2d, #a66d36 52%, transparent); }
+#expertise .service-card i { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-bottom: 13px; border-radius: 11px; background: #f6e9e8; font-size: 1.18rem; }
+#expertise .service-card:nth-child(3n+2) i { color: #244662; background: #e9f1f6; }
+#expertise .service-card:nth-child(3n+3) i { color: #755125; background: #f6edde; }
+#expertise .service-card h3, #process .timeline-item h3 { margin: 0 0 7px; font-size: clamp(1.13rem, 1.55vw, 1.36rem); line-height: 1.23; }
+#expertise .service-card p, #process .timeline-item p { margin: 0; font-size: .99rem; line-height: 1.58; }
+#process.section { background: linear-gradient(130deg, #fbf7f0, #f0f2f5); }
+#process .timeline { list-style: none; margin: 0; padding: 0; }
+#process .timeline-item span { width: 40px; height: 40px; font-size: .83rem; margin-bottom: 13px; box-shadow: none; }
+#portfolio .project-card, #expertise .service-card, #process .timeline-item { min-width: 0; overflow-wrap: anywhere; transition: transform .23s ease, box-shadow .23s ease, border-color .23s ease; }
+#portfolio .project-card:hover, #expertise .service-card:hover, #process .timeline-item:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-card-motion]:not([data-card-motion="off"]) #portfolio .project-card:hover,
+  [data-card-motion]:not([data-card-motion="off"]) #expertise .service-card:hover,
+  [data-card-motion]:not([data-card-motion="off"]) #process .timeline-item:hover { transform: translateY(-4px); border-color: #c7a4a9; box-shadow: 0 16px 32px #0b1f3a13; }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #portfolio .project-card:hover img { transform: none; }
+}
+[data-card-motion="off"] #portfolio .project-card:hover img { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-card-enter { animation: portfolio-card-entrance .52s cubic-bezier(.2,.72,.24,1) var(--entry-delay, 0ms) both; }
+  [data-card-motion="rise"] { --card-rise: 14px; }
+  @keyframes portfolio-card-entrance {
+    from { opacity: .56; translate: 0 var(--card-rise, 0px); }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+@media (max-width: 550px) {
+  #process .timeline-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 13px; }
+  #process .timeline-item span { margin: 0; }
+  #portfolio .project-role { grid-template-columns: 1fr; }
+}
+.contact-form .form-note a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .reveal, .reveal.visible { opacity: 1; transform: none; }
 :focus-visible { outline: 3px solid #956326; outline-offset: 4px; }
