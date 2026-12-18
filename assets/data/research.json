@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "autonomous-digital-infrastructure", "kind": "project", "domain": "autonomous", "status": "Concept", "visibility": "published", "featured": true,
+    "title": "Autonomous Digital Infrastructure", "author": "Henry Anda",
+    "summary": "Power-efficient, offline-first computing for essential digital services in places with unreliable electricity and internet access.",
+    "objective": "Explore how essential services can remain useful during both power and connectivity interruptions.",
+    "nextSteps": "Define a small set of essential services and the power, synchronisation and recovery conditions a test environment would need to represent."
+  },
+  {
+    "slug": "private-ai-local-intelligence", "kind": "project", "domain": "sovereignty", "status": "Concept", "visibility": "published", "featured": true,
+    "title": "Private AI & Local Intelligence", "author": "Henry Anda",
+    "summary": "Explore locally hosted AI for secure access to organisational knowledge with less dependence on external cloud services.",
+    "objective": "Explore how teams might retrieve information from local collections while retaining control over where information is processed.",
+    "nextSteps": "Choose a fictional document collection and define evaluation criteria for retrieval quality, access boundaries and resource use."
+  },
+  {
+    "slug": "intelligent-infrastructure-monitoring", "kind": "project", "domain": "energy", "status": "Concept", "visibility": "published", "featured": true,
+    "title": "Intelligent Infrastructure Monitoring", "author": "Henry Anda",
+    "summary": "Investigate connected sensors for remote infrastructure monitoring, environmental sensing, energy use and equipment performance.",
+    "objective": "Explore what operational decisions could be supported by measuring energy use and environmental conditions at a remote site.",
+    "nextSteps": "Identify candidate sensor types and decide how to evaluate interruptions in data collection and reporting."
+  },
+  {
+    "slug": "digital-twins-african-infrastructure", "kind": "project", "domain": "infrastructure", "status": "Concept", "visibility": "published", "featured": false,
+    "title": "Digital Twins for African Infrastructure", "author": "Henry Anda",
+    "summary": "Explore digital replicas and simulation for infrastructure management, maintenance planning and operational efficiency.",
+    "objective": "Identify infrastructure maintenance decisions that could benefit from a digital representation of assets and their condition.",
+    "nextSteps": "Select a representative asset and outline which data a useful maintenance simulation would depend on."
+  },
+  {
+    "slug": "cybersecurity-technology-project-management", "kind": "project", "domain": "assurance", "status": "Concept", "visibility": "published", "featured": false,
+    "title": "Cybersecurity in Technology Project Management", "author": "Henry Anda",
+    "summary": "Explore how to integrate cybersecurity governance into technology project delivery, particularly for telecommunications and critical infrastructure.",
+    "objective": "Explore how delivery teams can make security reviews and evidence part of routine project decisions.",
+    "nextSteps": "Map a fictional telecommunications project and identify points where security checks, ownership and evidence could be built into the delivery plan."
+  }
+]

@@ -5,7 +5,7 @@ const siteNav = document.getElementById('siteNav');
 const backToTop = document.getElementById('backToTop');
 const year = document.getElementById('year');
 const menuLinks = [...siteNav.querySelectorAll('a')];
-const navLinks = menuLinks.filter(link => link.hash);
+const navLinks = menuLinks.filter(link => link.hash && link.pathname === location.pathname);
 if (year) year.textContent = new Date().getFullYear();
 
 function onScroll() {
@@ -78,7 +78,7 @@ document.querySelectorAll('[data-request-cv]').forEach(link => link.addEventList
   const subject = form.elements.namedItem('subject');
   if (!subject.value.trim()) subject.value = 'CV request';
 }));
-form.addEventListener('submit', async event => {
+form?.addEventListener('submit', async event => {
   event.preventDefault();
   const note = document.getElementById('formNote');
   const button = form.querySelector('button[type="submit"]');
