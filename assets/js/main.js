@@ -36,6 +36,22 @@ window.addEventListener('resize', onScroll);
 onScroll();
 navToggle.addEventListener('click', () => navToggle.setAttribute('aria-expanded', String(siteNav.classList.toggle('open'))));
 menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+const focusAreas = header.querySelector('.header-focus');
+if (focusAreas) {
+  const contactLinks = focusAreas.nextElementSibling;
+  const compactHeader = window.matchMedia('(max-width: 760px)');
+
+  function placeFocusAreas() {
+    if (compactHeader.matches) siteNav.append(focusAreas);
+    else contactLinks.before(focusAreas);
+  }
+
+  focusAreas.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  compactHeader.addEventListener('change', placeFocusAreas);
+  placeFocusAreas();
+}
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && siteNav.classList.contains('open')) {
     closeMenu();

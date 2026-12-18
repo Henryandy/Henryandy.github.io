@@ -18,7 +18,12 @@
   <header class="site-header" id="siteHeader">
     <div class="header-contact">
       <div class="header-contact__inner">
-        <p class="header-contact__descriptor">Project Management · IT Delivery · Cyber Resilience</p>
+        <div class="header-focus" role="group" aria-label="Professional focus areas">
+          <span class="header-focus__label" aria-hidden="true">Focus Areas</span>
+          <a href="/#expertise-project-management">Project Management</a>
+          <a href="/#expertise-it-service-delivery">IT Delivery</a>
+          <a href="/#expertise-grc-data-protection">Cyber Resilience</a>
+        </div>
         <address class="header-contact__links" aria-label="Contact Henry Anda">
           <a href="mailto:contact@henryanda.com" data-contact-link="email"><i class="fas fa-envelope" aria-hidden="true"></i><span>contact@henryanda.com</span></a>
           <a href="tel:+2347068251040" data-contact-link="phone"><i class="fas fa-phone" aria-hidden="true"></i><span>+234 706 825 1040</span></a>
@@ -45,26 +50,28 @@
       </nav>
     </div>
   </header>
-  <main id="research-main">
+  <main id="research-main" class="research-hub" tabindex="-1">
     <section class="research-hero">
-      <div class="container">
-        <p class="research-masthead-label">Henry Anda · Applied Technology Research</p>
-        <h1>Research &amp; Innovation</h1>
-        <p class="research-subtitle">Exploring emerging technologies for a secure, intelligent and resilient Africa.</p>
+      <div class="container research-hero-layout">
+        <div class="research-hero-copy">
+          <p class="research-masthead-label">Applied Technology Research</p>
+          <h1>Research &amp; Innovation</h1>
+          <p class="research-subtitle">How can digital infrastructure work reliably where power, connectivity and resources are limited? Explore my research projects and experiments.</p>
+          <a class="research-hero-link" href="#records">Browse the Library <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="research-feature-section" aria-labelledby="research-featured-title" hidden>
+          <h2 id="research-featured-title">Featured Research</h2>
+          <div id="research-featured"></div>
+        </aside>
       </div>
     </section>
     <nav class="research-index" aria-label="Research sections">
       <div class="container">
-        <a href="#records">Research Library</a>
-        <a href="#domains">Research Domains</a>
-        <a href="#digital-lab">Digital Research Lab</a>
-        <a href="#research-profile">Research Profile</a>
+        <a href="#records">Library</a>
+        <a href="#domains">Domains</a>
+        <a href="#research-profile">About</a>
       </div>
     </nav>
-    <section class="research-band research-feature-section container" aria-labelledby="research-featured-title" hidden>
-      <h2 id="research-featured-title">Featured Research</h2>
-      <div id="research-featured" class="research-spotlight"></div>
-    </section>
     <section class="research-band container" id="records" aria-labelledby="research-listing-title">
       <h2 id="research-listing-title">Research Library</h2>
       <noscript><p>Enable JavaScript to browse and filter the research library.</p></noscript>
@@ -75,32 +82,28 @@
         <div><label for="research-kind">Entry type</label><select id="research-kind"><option value="">All types</option></select></div>
         <button type="reset">Clear Filters</button>
       </form>
-      <p id="research-count" role="status"></p>
-      <p id="research-no-results" hidden>Try a different search or clear the filters.</p>
+      <p id="research-count" role="status" aria-atomic="true"></p>
+      <p id="research-no-results" hidden>Try another topic or clear the filters.</p>
       <div id="research-listing"></div>
     </section>
-    <section class="research-band container" id="domains" aria-labelledby="research-domains-title">
+    <section class="research-band container" id="domains" aria-labelledby="research-domains-title" data-research-reveal hidden>
       <h2 id="research-domains-title">Research Domains</h2>
       <div id="research-domains" class="research-domain-grid"></div>
     </section>
-    <section class="research-band research-lab" id="digital-lab" aria-labelledby="lab-heading">
-      <div class="container research-lab-inner">
-        <div><h2 id="lab-heading">Henry Anda — Digital Research Lab</h2>
-        <p>Exploring possibilities. Testing ideas. Building practical solutions.</p></div>
-        <a href="#research-experiment" class="research-text-link">Browse Experiments &amp; Prototypes <span aria-hidden="true">→</span></a>
+    <section class="research-band container" id="research-profile" aria-labelledby="research-profile-title" data-research-reveal>
+      <h2 id="research-profile-title">About the Research</h2>
+      <div class="research-profile-band">
+        <div class="research-profile-panel" id="digital-lab">
+          <h3>Research Profile</h3>
+          <p>I study how project teams can build and deliver secure, resilient digital infrastructure, with a focus on practical constraints across Africa.</p>
+          <a href="#records" class="research-action" data-research-lab hidden>Explore the Digital Research Lab <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="research-profile-panel">
+          <h3>From Research to Practice</h3>
+          <p>When a concept shows commercial promise, it may be developed further through Nexatech Project Limited.</p>
+          <a class="research-action" href="https://nexatechproject.com.ng/">Visit Nexatech <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </section>
-    <section class="research-band container research-profile-band" id="research-profile" aria-labelledby="research-profile-title">
-      <h2 id="research-profile-title">Research Profile</h2>
-      <div>
-        <p>Henry Anda is a technology project management professional and applied technology researcher exploring intelligent infrastructure, autonomous computing, cybersecurity and emerging technologies, with a particular focus on developing practical solutions for Africa’s infrastructure and digital transformation challenges.</p>
-        <p>My research explores the intersection of project management, intelligent infrastructure, cybersecurity and emerging technologies. I am particularly interested in how practical, secure and sustainable technologies can address infrastructure limitations, improve operational resilience and accelerate digital transformation across Africa.</p>
-      </div>
-    </section>
-    <section class="research-band container research-nexatech" aria-labelledby="research-solutions-title">
-      <h2 id="research-solutions-title">From Research to Real-World Solutions</h2>
-      <p>My independent research focuses on exploring, evaluating and documenting emerging technologies and practical solutions. Where appropriate, commercially viable innovations may be further developed and implemented through Nexatech Project Limited, a technology solutions company focused on addressing real-world infrastructure and digital transformation challenges.</p>
-      <a class="research-text-link" href="https://nexatechproject.com.ng/">Nexatech Project Limited <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Research & Innovation", "url": "https://henryanda.com/research/", "author": {"@type": "Person", "name": "Henry Anda", "url": "https://henryanda.com/"}}</script>

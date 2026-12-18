@@ -81,39 +81,45 @@ async function loadEntries() {
 }
 
 function buildDomains(root) {
-  for (const [id, [title, summary, icon]] of Object.entries(domains)) {
+  for (const [id, [title, , icon]] of Object.entries(domains)) {
     const block = element('article', null, 'research-domain');
     const mark = element('i', null, `fas ${icon}`);
     mark.setAttribute('aria-hidden', 'true');
-    block.append(mark, element('h3', title), element('p', summary));
-    const related = link(`#records?domain=${id}`, 'Related Research', 'research-text-link');
+    const heading = element('h3');
+    const related = link('#records', title);
     related.dataset.relatedDomain = id;
-    related.hidden = true;
-    block.append(related);
+    heading.append(related);
+    block.append(mark, heading);
     root.append(block);
   }
+  root.closest('section').hidden = false;
 }
 
 function hub(entries) {
   const featured = document.querySelector('#research-featured');
-  const highlights = entries.filter(entry => entry.featured);
-  featured.replaceChildren(...highlights.slice(0, 3).map(entry => card(entry)));
-  featured.closest('section').hidden = highlights.length === 0;
+  const highlight = entries.find(entry => entry.featured);
+  if (highlight) {
+    featured.replaceChildren(card(highlight));
+    featured.closest('aside').hidden = false;
+  }
   const search = document.querySelector('#research-search');
   const domain = document.querySelector('#research-category');
   const kind = document.querySelector('#research-kind');
   const listing = document.querySelector('#research-listing');
   const count = document.querySelector('#research-count');
+  const form = document.querySelector('#research-filters');
+  const reset = form.querySelector('[type="reset"]');
+  const empty = document.querySelector('#research-no-results');
   for (const [key, [label]] of Object.entries(domains)) domain.add(new Option(label, key));
   for (const [key, [label]] of Object.entries(kinds)) kind.add(new Option(label, key));
-  const subsections = Object.entries(kinds).map(([key, [heading, description]]) => {
+  const subsections = Object.entries(kinds).map(([key, [heading]]) => {
     const block = element('section', null, 'research-kind');
     block.id = `research-${key}`;
     const label = element('h3', heading);
     label.id = `${block.id}-heading`;
     block.setAttribute('aria-labelledby', label.id);
     const items = element('div', null, 'research-grid');
-    block.append(label, element('p', description), items);
+    block.append(label, items);
     listing.append(block);
     return { key, block, items };
   });
@@ -126,17 +132,17 @@ function hub(entries) {
         .some(value => String(value ?? '').toLocaleLowerCase().includes(query)))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     count.textContent = `${selected.length} ${selected.length === 1 ? 'entry' : 'entries'}`;
-    document.querySelector('#research-no-results').hidden = selected.length > 0 || !active;
+    reset.hidden = !active;
+    empty.hidden = selected.length > 0;
+    empty.textContent = active ? 'No matches. Try another topic or clear the filters.' : 'No entries have been published yet.';
     for (const { key, block, items } of subsections) {
       const rows = selected.filter(entry => entry.kind === key);
-      block.hidden = rows.length === 0 && kind.value !== key;
-      items.replaceChildren(...(rows.length ? rows.map(entry => card(entry)) : [element('p', 'No entries published yet.', 'research-empty')]));
+      block.hidden = rows.length === 0;
+      items.replaceChildren(...rows.map(entry => card(entry)));
     }
   }
 
   for (const node of document.querySelectorAll('[data-related-domain]')) {
-    node.hidden = !entries.some(entry => entry.domain === node.dataset.relatedDomain);
-    node.href = '#records';
     node.addEventListener('click', () => {
       search.value = kind.value = '';
       domain.value = node.dataset.relatedDomain;
@@ -144,17 +150,39 @@ function hub(entries) {
       domain.focus({ preventScroll: true });
     });
   }
-  const form = document.querySelector('#research-filters');
   form.hidden = false;
   form.addEventListener('input', render);
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('reset', () => requestAnimationFrame(render));
-  document.querySelector('#digital-lab a').addEventListener('click', () => {
+  form.addEventListener('reset', () => requestAnimationFrame(() => {
+    if (document.activeElement === reset) search.focus({ preventScroll: true });
+    render();
+  }));
+  const lab = document.querySelector('[data-research-lab]');
+  lab.hidden = false;
+  lab.addEventListener('click', () => {
     search.value = domain.value = '';
     kind.value = 'experiment';
     render();
+    kind.focus({ preventScroll: true });
   });
   render();
+}
+
+function animateResearchSections() {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (!motion.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!motion.matches || target.contains(document.activeElement)) continue;
+      target.animate([
+        { opacity: 0.65, transform: 'translateY(12px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 570, easing: 'cubic-bezier(.19, 1, .22, 1)' });
+    }
+  }, { threshold: 0.12 });
+  for (const section of document.querySelectorAll('[data-research-reveal]')) observer.observe(section);
 }
 
 // Deliberately use text nodes and a small Markdown subset. Raw HTML is displayed as text.
@@ -303,10 +331,12 @@ function detail(root, entries) {
 const domainsRoot = document.querySelector('#research-domains');
 const detailRoot = document.querySelector('[data-research-entry]');
 const homeRoot = document.querySelector('#research-home-featured');
-if (domainsRoot) buildDomains(domainsRoot);
 try {
   const entries = await loadEntries();
-  if (domainsRoot) hub(entries);
+  if (domainsRoot) {
+    buildDomains(domainsRoot);
+    hub(entries);
+  }
   if (detailRoot) detail(detailRoot, entries);
   if (homeRoot) {
     const featured = entries.filter(entry => entry.featured).slice(0, 3);
@@ -317,3 +347,4 @@ try {
   const message = document.querySelector('[data-research-error]');
   if (message) { message.textContent = 'Research entries are temporarily unavailable.'; message.hidden = false; }
 }
+if (domainsRoot) animateResearchSections();
