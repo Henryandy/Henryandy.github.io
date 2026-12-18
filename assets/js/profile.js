@@ -1,5 +1,5 @@
 import { contentURL } from './content-url.js';
-import { animatePortfolioCards } from './portfolio-motion.js';
+import { animatePortfolioCards } from './portfolio-motion.js?v=2';
 
 const grid = document.querySelector('.expertise-grid');
 const rail = document.getElementById('expertise-shortcut-list');

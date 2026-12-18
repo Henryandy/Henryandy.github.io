@@ -21,6 +21,8 @@ export function animatePortfolioCards(mode) {
     }
   }, { threshold: 0.13 });
 
+  document.querySelectorAll('[data-section-intro]').forEach(intro => observer.observe(intro));
+
   for (const selector of grids) {
     const grid = document.querySelector(selector);
     const observeCards = () => {

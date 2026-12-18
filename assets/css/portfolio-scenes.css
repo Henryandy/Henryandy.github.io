@@ -1,0 +1,104 @@
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s; }
+}
+
+.portfolio-page main > section[id],
+.portfolio-page :is(#expertise .service-card[id], #portfolio .project-card[id], .certificate-disclosure),
+.research-body :is(main[id], section[id], #records) {
+  scroll-margin-top: var(--portfolio-anchor-offset, 120px);
+}
+
+/* Workspace and project photos by cottonbro studio, Christina @ wocintechchat.com M., Kevin Ache and Negative Space. */
+.portfolio-page #home .hero-grid {
+  background:
+    linear-gradient(110deg,#fffcf7 12%,#f8f0e8ed 49%,#efe3ddae 100%),
+    url("/assets/media/portfolio-workspace.webp") center 48% / cover no-repeat;
+}
+#portfolio, .research-detail[data-domain="project-management"] {
+  --section-photo: url("/assets/media/portfolio-projects.webp");
+  --section-photo-position: center 47%;
+}
+#expertise, .research-detail:is([data-domain="autonomous"],[data-domain="infrastructure"],[data-domain="energy"]) {
+  --section-photo: url("/assets/media/portfolio-infrastructure.webp");
+  --section-photo-position: center 51%;
+}
+#process {
+  --section-photo: url("/assets/media/portfolio-planning.webp");
+  --section-photo-position: center 53%;
+}
+/* Documents photo by Leeloo The First, Pexels 8962523. */
+#documents, .web-cv {
+  --section-photo: url("/assets/media/portfolio-credentials.webp");
+  --section-photo-position: center 48%;
+}
+#research, .research-detail {
+  --section-photo: url("/assets/media/research-lab-poster.webp");
+  --section-photo-position: center 55%;
+}
+.research-detail:is([data-domain="sovereignty"],[data-domain="assurance"]) {
+  --section-photo: url("/assets/media/portfolio-workspace.webp");
+  --section-photo-position: center 50%;
+}
+
+:is(.section-image-heading, .web-cv .cv-head, .research-detail .research-detail-header) {
+  background:
+    linear-gradient(98deg,#0b1b30 3%,#0e2139ef 47%,#11294385 77%,#1026405c 100%),
+    var(--section-photo) var(--section-photo-position, center) / cover no-repeat,
+    #0e2139;
+  border: 1px solid #43566e;
+  border-radius: clamp(13px, 2vw, 20px);
+  padding: clamp(1rem, 3vw, 2.1rem);
+  color: #f6f8fc;
+  text-align: left;
+}
+.portfolio-page :is(#portfolio,#expertise,#process,#documents,#research) .section-image-heading {
+  max-width: none;
+}
+.portfolio-page :is(#documents,#research) .section-image-heading { margin-bottom: clamp(.95rem, 2vw, 1.6rem); }
+.portfolio-page :is(#portfolio,#expertise,#process,#documents,#research) .section-image-heading h2,
+.web-cv .cv-head h1, .research-detail .research-detail-header h1 {
+  color: #fff;
+  max-width: 26ch;
+}
+.portfolio-page .section-image-heading p,
+.research-detail .research-detail-header > p:not(.research-entry-meta),
+.web-cv .cv-head .cv-profile {
+  color: #e1ebf5;
+  max-width: 59ch;
+}
+.portfolio-page .section-image-heading .eyebrow, .web-cv .cv-head :is(.eyebrow,.cv-role) { color: #f2cd98; }
+:is(.portfolio-page #research .section-image-heading, .web-cv .cv-head) .btn {
+  color: #14253d;
+  background: #f4d6ac;
+  box-shadow: none;
+}
+:is(.portfolio-page #research .section-image-heading, .web-cv .cv-head) .btn:is(:hover, :focus-visible) { background: #fff0da; }
+.research-detail .research-detail-header {
+  max-width: none;
+  margin: .8rem 0 1.15rem;
+}
+.research-detail .research-detail-header .research-entry-meta { color: #e2edf7; }
+.research-detail .research-detail-header .research-status { color: #572033; background: #f4deda; }
+
+/* Contact photo by Vlada Karpovich, Pexels 4050451. */
+.portfolio-page #contact .contact-copy {
+  --section-photo: url("/assets/media/portfolio-contact.webp");
+  --section-photo-position: center 32%;
+}
+.portfolio-page #contact.contact {
+  background: linear-gradient(117deg,#0c1c31,#162e48);
+  padding-block: clamp(2rem, 5vw, 4.6rem);
+}
+.portfolio-page #contact .contact-grid { gap: clamp(1rem, 4vw, 3rem); }
+
+@media (max-width: 640px) {
+  :is(.section-image-heading, .web-cv .cv-head, .research-detail .research-detail-header) {
+    background-image: linear-gradient(120deg,#0b1b30f5 0%,#10253dde 55%,#122d48b5 100%), var(--section-photo);
+  }
+}

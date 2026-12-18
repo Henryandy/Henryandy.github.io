@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="assets/css/portfolio.css?v=e153c9b" />
   <link rel="stylesheet" href="assets/css/document-library.css" />
   <link rel="stylesheet" href="assets/css/research.css" />
+  <link rel="stylesheet" href="/assets/css/portfolio-scenes.css">
 </head>
-<body>
+<body class="portfolio-page">
   <div class="page-progress" id="pageProgress"></div>
 
   <header class="site-header" id="siteHeader">
@@ -89,7 +90,7 @@
 
     <section class="section portfolio" id="portfolio">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading section-image-heading" data-section-intro>
           <span class="eyebrow">Portfolio</span>
           <h2 data-presentation="projectHeading">Selected Projects</h2>
         </div>
@@ -185,7 +186,7 @@
 
     <section class="section research-home" id="research" aria-labelledby="research-home-title">
       <div class="container">
-        <div class="research-home-heading">
+        <div class="research-home-heading section-image-heading" data-section-intro>
           <div><h2 id="research-home-title">Research &amp; Innovation</h2><p>I explore offline-first computing, locally hosted AI and intelligent infrastructure for the conditions teams face across Africa.</p></div>
           <a href="/research/" class="btn secondary">Explore My Research <span aria-hidden="true">→</span></a>
         </div>
@@ -195,7 +196,7 @@
 
     <section class="section expertise" id="expertise">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading section-image-heading reveal" data-section-intro>
           <span class="eyebrow">What I Bring</span>
           <h2 id="expertise-heading">Expertise built around execution, governance and innovation.</h2>
           <p id="expertise-intro">I bridge business needs with technical delivery, ensuring projects are structured, controlled, implemented and sustained.</p>
@@ -213,7 +214,7 @@
 
     <section class="section process" id="process">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading section-image-heading reveal" data-section-intro>
           <span class="eyebrow">Delivery Approach</span>
           <h2 data-presentation="approachHeading">How I Take Projects from Brief to Handover</h2>
         </div>
@@ -230,7 +231,7 @@
     <!-- Documents & Certifications Section -->
     <section id="documents" class="documents-section">
         <div class="section-container">
-            <div class="section-heading">
+            <div class="section-heading section-image-heading" data-section-intro>
                 <span class="eyebrow">DOCUMENTS</span>
                 <h2>CV &amp; Professional Certifications</h2>
                 <p>
@@ -265,7 +266,7 @@
 
 <section class="section contact" id="contact">
       <div class="container contact-grid">
-        <div class="contact-copy reveal">
+        <div class="contact-copy section-image-heading reveal" data-section-intro>
           <span class="eyebrow">Let’s Work Together</span>
           <h2 data-presentation="contactHeading">Let’s Discuss Your Project</h2>
           <p data-presentation="contactIntro">Get in touch about project management, IT delivery or a consulting engagement.</p>
@@ -306,7 +307,7 @@
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=2" defer></script>
   <dialog id="certificate-dialog" aria-labelledby="certificate-preview-title">
     <header>
       <div>
@@ -322,9 +323,9 @@
       <img alt="">
     </div>
   </dialog>
-  <script type="module" src="assets/js/profile.js"></script>
+  <script type="module" src="assets/js/profile.js?v=2"></script>
   <script type="module" src="assets/js/projects.js"></script>
   <script type="module" src="assets/js/documents.js"></script>
-  <script type="module" src="assets/js/research.js"></script>
+  <script type="module" src="assets/js/research.js?v=2"></script>
 </body>
 </html>

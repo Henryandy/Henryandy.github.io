@@ -8,6 +8,36 @@ const menuLinks = [...siteNav.querySelectorAll('a')];
 const navLinks = menuLinks.filter(link => link.hash && link.pathname === location.pathname);
 if (year) year.textContent = new Date().getFullYear();
 
+function updateAnchorOffset() {
+  document.documentElement.style.setProperty('--portfolio-anchor-offset', `${Math.ceil(header.getBoundingClientRect().height) + 12}px`);
+}
+updateAnchorOffset();
+if ('ResizeObserver' in window) new ResizeObserver(updateAnchorOffset).observe(header);
+
+if (document.body.classList.contains('portfolio-page') && 'ResizeObserver' in window) {
+  const pageTop = target => target.getBoundingClientRect().top + scrollY;
+  let pendingAnchor;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        !link?.hash || link.target || link.origin !== location.origin || link.pathname !== location.pathname ||
+        link.search !== location.search) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) pendingAnchor = { target, hash: link.hash, top: pageTop(target), until: performance.now() + 1800 };
+  });
+  for (const event of ['wheel', 'touchstart']) {
+    window.addEventListener(event, () => { pendingAnchor = null; }, { passive: true });
+  }
+  new ResizeObserver(() => {
+    if (!pendingAnchor || pendingAnchor.hash !== location.hash || performance.now() > pendingAnchor.until) return;
+    const { target, top } = pendingAnchor;
+    const nextTop = pageTop(target);
+    if (Math.abs(nextTop - top) < 3) return;
+    pendingAnchor.top = nextTop;
+    target.scrollIntoView({ block: 'start' });
+  }).observe(document.querySelector('main'));
+}
+
 function onScroll() {
   const root = document.documentElement;
   progress.style.width = `${root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight) * 100}%`;
@@ -32,7 +62,10 @@ function closeMenu() {
 }
 
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll);
+window.addEventListener('resize', () => {
+  updateAnchorOffset();
+  onScroll();
+});
 onScroll();
 navToggle.addEventListener('click', () => navToggle.setAttribute('aria-expanded', String(siteNav.classList.toggle('open'))));
 menuLinks.forEach(link => link.addEventListener('click', closeMenu));

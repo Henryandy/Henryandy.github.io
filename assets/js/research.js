@@ -269,6 +269,7 @@ function detail(root, entries) {
     return;
   }
   const article = root.querySelector('article');
+  root.dataset.domain = entry.domain;
   root.querySelector('h1').textContent = entry.title;
   root.querySelector('[data-research-summary]').textContent = entry.summary;
   const meta = root.querySelector('[data-research-meta]');
