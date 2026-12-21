@@ -1,11 +1,11 @@
 import { contentURL } from './content-url.js';
 import { domains, kinds, readingMinutes, sections } from './research-schema.js';
 import { renderDataTable } from './research-tables.js';
+import { indexedResearchSlugs } from './research-indexed.js';
+import { researchStructuredData } from './research-metadata.js';
 
 const endpoint = '/.netlify/functions/portfolio-research';
 const site = 'https://henryanda.com';
-const conceptPages = new Set(['autonomous-digital-infrastructure', 'private-ai-local-intelligence', 'intelligent-infrastructure-monitoring',
-  'digital-twins-african-infrastructure', 'cybersecurity-technology-project-management']);
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -20,7 +20,7 @@ function link(destination, label, className) {
 }
 
 function itemURL(entry) {
-  return conceptPages.has(entry.slug) ? `/research/${entry.slug}/` : `/research/entry/?slug=${encodeURIComponent(entry.slug)}`;
+  return indexedResearchSlugs.has(entry.slug) ? `/research/${entry.slug}/` : `/research/entry/?slug=${encodeURIComponent(entry.slug)}`;
 }
 
 function urlFor(value) {
@@ -110,6 +110,7 @@ function hub(entries) {
   const form = document.querySelector('#research-filters');
   const reset = form.querySelector('[type="reset"]');
   const empty = document.querySelector('#research-no-results');
+  listing.replaceChildren();
   for (const [key, [label]] of Object.entries(domains)) domain.add(new Option(label, key));
   for (const [key, [label]] of Object.entries(kinds)) kind.add(new Option(label, key));
   const subsections = Object.entries(kinds).map(([key, [heading]]) => {
@@ -262,17 +263,27 @@ function section(parent, heading) {
 function detail(root, entries) {
   const slug = root.dataset.slug || new URL(location.href).searchParams.get('slug');
   const entry = entries.find(item => item.slug === slug);
+  const article = root.querySelector('article');
+  const meta = root.querySelector('[data-research-meta]');
+  const robots = document.querySelector('meta[name="robots"]');
   if (!entry) {
+    meta.replaceChildren();
+    article.replaceChildren();
+    document.getElementById('portfolio-seo-schema')?.remove();
     root.querySelector('h1').textContent = 'Research Entry Unavailable';
     root.querySelector('[data-research-summary]').textContent = 'This entry may have been moved or withdrawn.';
-    document.querySelector('meta[name="robots"]').content = 'noindex';
+    robots.content = 'noindex, follow';
     return;
   }
-  const article = root.querySelector('article');
+  if (!root.dataset.slug && indexedResearchSlugs.has(entry.slug)) {
+    location.replace(itemURL(entry) + location.hash);
+    return;
+  }
+  article.replaceChildren();
+  meta.replaceChildren();
   root.dataset.domain = entry.domain;
   root.querySelector('h1').textContent = entry.title;
   root.querySelector('[data-research-summary]').textContent = entry.summary;
-  const meta = root.querySelector('[data-research-meta]');
   meta.append(element('span', entry.status, 'research-status'), element('span', domains[entry.domain][0]), element('span', entry.author));
   if (entry.date) meta.append(dateNode(entry.date));
   const minutes = readingMinutes(entry);
@@ -319,14 +330,15 @@ function detail(root, entries) {
   const canonical = `${site}${itemURL(entry)}`;
   document.title = `${entry.seoTitle || entry.title} | Henry Anda`;
   document.querySelector('meta[name="description"]').content = entry.seoDescription || entry.summary;
-  document.querySelector('link[rel="canonical"]').href = canonical;
-  if (location.hostname === 'henryanda.com') document.querySelector('meta[name="robots"]').content = 'index, follow';
-  const data = element('script');
+  const canonicalLink = document.querySelector('link[rel="canonical"]') || element('link');
+  canonicalLink.rel = 'canonical';
+  canonicalLink.href = canonical;
+  if (!canonicalLink.isConnected) document.head.append(canonicalLink);
+  const data = document.getElementById('portfolio-seo-schema') || element('script');
+  data.id = 'portfolio-seo-schema';
   data.type = 'application/ld+json';
-  data.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': ['publication', 'note'].includes(entry.kind) && entry.status === 'Published' ? 'Article' : 'CreativeWork',
-    name: entry.title, description: entry.summary, url: canonical, author: { '@type': 'Person', name: entry.author, url: entry.author === 'Henry Anda' ? site : undefined },
-    creativeWorkStatus: entry.status, datePublished: entry.date || undefined });
-  document.head.append(data);
+  data.textContent = JSON.stringify(researchStructuredData(entry, canonical));
+  if (!data.isConnected) document.head.append(data);
 }
 
 const domainsRoot = document.querySelector('#research-domains');
