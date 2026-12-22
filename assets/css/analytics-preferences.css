@@ -1,0 +1,21 @@
+.analytics-preferences {
+  max-width: 48rem;
+  margin: 1rem auto;
+  padding-inline: 1rem;
+  color: inherit;
+  text-align: center;
+  font-size: .9rem;
+}
+.analytics-preferences summary { cursor: pointer; }
+.analytics-preferences p { margin: .5rem 0; color: inherit; }
+.analytics-preferences button {
+  margin: .25rem;
+  padding: .45rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.analytics-preferences :is(summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

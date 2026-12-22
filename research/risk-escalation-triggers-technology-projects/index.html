@@ -21,6 +21,7 @@
   <meta property="og:image:alt" content="Portrait of Henry Anda">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json" id="portfolio-seo-schema">{"@context":"https://schema.org","@type":"CreativeWork","name":"When Should Project Risks Be Escalated?","description":"A proposed study of whether observable triggers and decision deadlines help technology teams escalate serious risks while there is still time to act.","url":"https://henryanda.com/research/risk-escalation-triggers-technology-projects/","mainEntityOfPage":"https://henryanda.com/research/risk-escalation-triggers-technology-projects/","author":{"@type":"Person","name":"Henry Anda","url":"https://henryanda.com/"},"creativeWorkStatus":"Concept"}</script>
+  <link rel="stylesheet" href="/assets/css/analytics-preferences.css">
 </head>
 <body class="research-body">
   <div class="page-progress" id="pageProgress"></div>
@@ -69,11 +70,35 @@
     </header>
     <p data-research-error role="status" hidden></p>
     <article class="research-article"><p class="research-concept-note">Proposed research initiative. Findings will be added when available.</p>
+<section class="research-article-section risk-field-note" id="escalation-field-note" aria-labelledby="escalation-field-title" data-risk-field-note>
+  <h2 id="escalation-field-title">When to Escalate a Risk During a Technology Rollout</h2>
+  <p>A risk needs escalation when the team cannot resolve it within its authority or when waiting would close off a useful decision. During a rollout, that last decision might be a change to the pilot scope, approval of a workaround or a decision to defer cutover.</p>
+  <h3>Write the Trigger Before the Review</h3>
+  <p>For each critical dependency, write down what observable event will trigger escalation, who can make the decision and the latest time the decision is still useful. Keep the delivery owner on the risk even after a sponsor or service owner takes the decision.</p>
+  <div class="research-table" tabindex="0" role="region" aria-label="Illustrative escalation triggers for an office rollout">
+    <table>
+      <caption>Illustrative Office Rollout. Agree thresholds locally before using them.</caption>
+      <thead><tr><th scope="col">Risk</th><th scope="col">Escalate When</th><th scope="col">Decision and Deadline</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Equipment delivery</th><td>The supplier still cannot confirm delivery three working days before staging, and the team has no approved substitute.</td><td>The rollout sponsor confirms a staged pilot, an approved substitute or a new date by the end of that day.</td></tr>
+        <tr><th scope="row">Critical acceptance test</th><td>The same blocking fault fails two rehearsals and no workaround is recorded.</td><td>The service owner decides whether to defer or reduce scope before the go/no-go meeting.</td></tr>
+        <tr><th scope="row">Rollback readiness</th><td>The team cannot demonstrate restoration by the end of the final rehearsal.</td><td>The change authority holds cutover until a repeat rehearsal meets the agreed recovery criteria.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Make the Decision Request Specific</h3>
+  <p>Report what changed, the evidence, the options and the deadline. For example, “The final rehearsal could not restore the service within the agreed recovery window. Please approve a delay by Thursday at 15:00 so the team can retest before cutover.” Use the incident process immediately if the situation has become an active incident.</p>
+  <h3>How I Would Test the Approach</h3>
+  <p>Give comparable teams the same fictional rollout timeline and new information at the same intervals. Have one group use a conventional likelihood-and-impact register and the other use the same register with explicit triggers and decision deadlines. Set the expected decisions before the exercise. Compare time to escalate, decisions reached before the deadline, avoidable alerts and missed escalations. Repeat with roles reversed using a second set of scenarios.</p>
+  <p>The scenarios and thresholds above are illustrative. There are no findings yet, and a tabletop exercise would not establish that the approach works on live projects.</p>
+  <p>Background reading on agreed escalation criteria and risk reporting. <a href="https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts">HM Treasury’s Orange Book</a>.</p>
+</section>
 <section class="research-article-section"><h2>Objective</h2><p>Compare two ways of reviewing project risks and find a practical balance between timely escalation and avoidable alerts.</p></section>
 <section class="research-article-section"><h2>Next Steps</h2><p>Draft the scenarios, publish the scoring rules and test the two registers using the same review schedule.</p></section></article>
   </main>
 <footer class="site-footer"><p>© <span id="year"></span> Henry Anda</p></footer><button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-<script src="/assets/js/main.js?v=2" defer></script><script type="module" src="/assets/js/research.js?v=2"></script>
+<script src="/assets/js/site-analytics.js" data-preview="false" data-hostname="henryanda.com" data-measurement-id="G-D81Y7SG04X" defer></script>
+<script src="/assets/js/main.js?v=seo-review" defer></script><script type="module" src="/assets/js/research.js?v=seo-review"></script>
 <script type="module" src="/assets/js/portfolio-assistant.js"></script>
 </body>
 </html>

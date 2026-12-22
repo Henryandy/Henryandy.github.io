@@ -279,6 +279,7 @@ function detail(root, entries) {
     location.replace(itemURL(entry) + location.hash);
     return;
   }
+  const fieldNote = article.querySelector('[data-risk-field-note]');
   article.replaceChildren();
   meta.replaceChildren();
   root.dataset.domain = entry.domain;
@@ -289,6 +290,7 @@ function detail(root, entries) {
   const minutes = readingMinutes(entry);
   if (minutes) meta.append(element('span', `${minutes} min read`));
   if (entry.status === 'Concept') article.append(element('p', 'Proposed research initiative. Findings will be added when available.', 'research-concept-note'));
+  if (fieldNote) article.append(fieldNote);
   const cover = entry.cover?.[0] && image(entry.cover[0]);
   if (cover) article.append(cover);
   for (const [field, label] of Object.entries(sections)) {

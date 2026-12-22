@@ -133,6 +133,12 @@ form?.addEventListener('submit', async event => {
   const button = form.querySelector('button[type="submit"]');
   if (button.disabled) return;
 
+    if (window.siteAnalytics?.preview) {
+      window.siteAnalytics.record('contact_enquiry');
+      note.textContent = 'Preview complete. No message was sent.';
+      return;
+    }
+
   button.disabled = true;
   note.textContent = 'Sending your message…';
   try {
@@ -143,6 +149,7 @@ form?.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(15000)
     });
     if (!result.ok) throw new Error('Contact form submission failed.');
+      window.siteAnalytics?.record('contact_enquiry');
     form.reset();
     note.textContent = 'Thanks for reaching out. I received your message and will follow up by email. — Henry Anda';
   } catch {
