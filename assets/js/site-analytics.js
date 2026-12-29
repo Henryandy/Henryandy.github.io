@@ -8,12 +8,7 @@
   const enabled = !preview && configured && location.hostname === script.dataset.hostname;
   const preference = 'site-analytics-preference-v1';
   const events = {
-    contact_enquiry: 'generate_lead',
-    privacy_sprint_enquiry: 'generate_lead',
-    quote_request: 'generate_lead',
-    privacy_assessment_completed: 'privacy_assessment_completed',
-    rollout_plan_generated: 'rollout_plan_generated',
-    hospital_checklist_print: 'hospital_checklist_print'
+    contact_enquiry: 'generate_lead'
   };
   let active = false;
 
@@ -48,12 +43,12 @@
     }
     let referrer = '';
     try { referrer = new URL(document.referrer).origin; } catch { /* Direct visit. */ }
-    window.gtag('js', new Date());
-    window.gtag('config', id, {
+    window.gtag('set', {
       allow_google_signals: false, allow_ad_personalization_signals: false,
-      send_page_view: false, page_location: page.href, page_referrer: referrer
+      page_location: page.href, page_referrer: referrer
     });
-    window.gtag('event', 'page_view', { send_to: id });
+    window.gtag('js', new Date());
+    window.gtag('config', id);
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
@@ -65,36 +60,59 @@
   const privacy = document.createElement('details');
   privacy.className = 'analytics-preferences';
   const summary = document.createElement('summary');
-  summary.textContent = 'Analytics preferences';
+  summary.textContent = 'Privacy settings';
   const explanation = document.createElement('p');
-  explanation.textContent = 'Optional Google Analytics helps measure visits and successful actions. Your form entries and assessment answers are excluded.';
+  explanation.textContent = 'Optional Google Analytics measures page visits and successful enquiries. Your contact form entries are excluded.';
   const controls = document.createElement('div');
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
-  const choose = (label, choice) => {
+  let notice;
+  const choose = (label, choice, fromNotice = false) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
     button.addEventListener('click', () => {
       if (preview) {
         status.textContent = choice === 'allow' ? 'Preview only. No analytics data was sent.' : 'Analytics stays off in this preview.';
-        return;
+      } else {
+        try { localStorage.setItem(preference, choice); } catch { /* Applies to this page. */ }
+        if (choice === 'allow') start();
+        else if (active) {
+          active = false;
+          window[`ga-disable-${id}`] = true;
+          window.gtag('consent', 'update', { analytics_storage: 'denied' });
+          location.reload();
+        }
+        status.textContent = choice === 'allow' ? 'Analytics is allowed.' : 'Analytics is off.';
       }
-      try { localStorage.setItem(preference, choice); } catch { /* Applies to this page. */ }
-      if (choice === 'allow') start();
-      else if (active) {
-        active = false;
-        window[`ga-disable-${id}`] = true;
-        window.gtag('consent', 'update', { analytics_storage: 'denied' });
-        location.reload();
+      if (fromNotice) {
+        const main = document.querySelector('main');
+        if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
+        main.focus({ preventScroll: true });
       }
-      status.textContent = choice === 'allow' ? 'Analytics is allowed.' : 'Analytics is off.';
+      notice?.remove();
     });
     return button;
   };
   controls.append(choose('Allow analytics', 'allow'), choose('Keep analytics off', 'off'));
   privacy.append(summary, explanation, controls, status);
   footer.append(privacy);
-  if (savedPreference() === 'allow') start();
+  const saved = savedPreference();
+  if (saved === 'allow') start();
+  const main = document.querySelector('main');
+  if (main && saved !== 'allow' && saved !== 'off') {
+    notice = document.createElement('aside');
+    notice.className = 'analytics-notice';
+    notice.setAttribute('aria-label', 'Optional analytics');
+    const title = document.createElement('strong');
+    title.textContent = 'Optional analytics';
+    const copy = document.createElement('p');
+    copy.textContent = 'Allow Google Analytics to measure visits to this portfolio.';
+    const options = document.createElement('div');
+    options.className = 'analytics-notice-actions';
+    options.append(choose('Keep analytics off', 'off', true), choose('Allow analytics', 'allow', true));
+    notice.append(title, copy, options);
+    main.before(notice);
+  }
   status.textContent = preview ? 'Analytics is off in this preview.' : active ? 'Analytics is allowed.' : 'Analytics is off.';
 })();

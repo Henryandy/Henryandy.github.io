@@ -1,12 +1,19 @@
 .analytics-preferences {
   max-width: 48rem;
-  margin: 1rem auto;
+  margin: .35rem auto 0;
   padding-inline: 1rem;
   color: inherit;
   text-align: center;
   font-size: .9rem;
 }
-.analytics-preferences summary { cursor: pointer; }
+.analytics-preferences summary {
+  width: max-content;
+  min-height: 44px;
+  margin-inline: auto;
+  padding: .65rem .5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 .analytics-preferences p { margin: .5rem 0; color: inherit; }
 .analytics-preferences button {
   margin: .25rem;
@@ -19,3 +26,49 @@
   cursor: pointer;
 }
 .analytics-preferences :is(summary, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.analytics-notice {
+  position: fixed;
+  z-index: 110;
+  inset-inline-end: max(5.25rem, env(safe-area-inset-right));
+  inset-block-end: max(1.1rem, env(safe-area-inset-bottom));
+  width: min(21.5rem, calc(100% - 2rem));
+  padding: .68rem .8rem .78rem;
+  color: #10213c;
+  background: #fffdfa;
+  border: 1px solid #e0d5cf;
+  border-top: 2px solid #851b31;
+  border-radius: .85rem;
+  box-shadow: 0 8px 24px #14253d20;
+}
+.analytics-notice strong { display: block; font-size: .9rem; line-height: 1.3; }
+.analytics-notice p { margin: .25rem 0 .6rem; color: #43546a; font-size: .8125rem; line-height: 1.4; }
+.analytics-notice-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.analytics-notice button {
+  min-height: 44px;
+  padding: .35rem .4rem;
+  border: 1px solid #c5b3b8;
+  border-radius: .5rem;
+  background: #fcf8f6;
+  color: inherit;
+  font: 700 .8125rem/1.25 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.analytics-notice button:hover { background: #f3e8eb; border-color: #94526a; }
+.analytics-notice button:focus-visible { outline: 2px solid #851b31; outline-offset: 2px; }
+
+@media (max-width: 38rem) {
+  .site-footer:has(.analytics-preferences) {
+    padding-block-end: calc(max(1.1rem, env(safe-area-inset-bottom)) + 3.75rem);
+  }
+  .analytics-notice {
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: calc(max(1.1rem, env(safe-area-inset-bottom)) + 3.75rem);
+  }
+}
+@media (max-height: 31rem) {
+  .analytics-notice { position: static; margin: .75rem auto; }
+}
+@media print {
+  .analytics-notice, .analytics-preferences { display: none !important; }
+}
