@@ -107,7 +107,7 @@
     const title = document.createElement('strong');
     title.textContent = 'Optional analytics';
     const copy = document.createElement('p');
-    copy.textContent = 'Allow Google Analytics to measure visits to this portfolio.';
+    copy.textContent = 'Google Analytics measures page views and successful contact enquiries. Change your choice in Privacy settings in the footer.';
     const options = document.createElement('div');
     options.className = 'analytics-notice-actions';
     options.append(choose('Keep analytics off', 'off', true), choose('Allow analytics', 'allow', true));
